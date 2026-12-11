@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add `policies.kyverno.io/v1` PolicyExceptions next to the `kyverno.io/v2` ones, so the exceptions also apply to the CEL (ValidatingPolicy) versions of the policies. The CEL ones are always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy ones.
+- Add `policies.kyverno.io/v1` PolicyExceptions next to the `kyverno.io/v2` ones, so the exceptions also apply to the CEL (ValidatingPolicy) versions of the policies. The CEL ones are rendered when the cluster serves the `policies.kyverno.io/v1` PolicyException API; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy ones.
 - Label the `kyverno.io/v2` PolicyExceptions with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark them as migrated to CEL.
 - Add `kyvernoPolicyExceptions.enabled` to turn off all PolicyExceptions.
 
