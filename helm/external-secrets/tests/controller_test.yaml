@@ -8,6 +8,23 @@ tests:
   - it: should match snapshot of default values
     asserts:
       - matchSnapshot: {}
+<<<<<<< HEAD
+=======
+  - it: should fail when the removed crds.unsafeServeV1Beta1 is still enabled, even without the operator
+    set:
+      crds.unsafeServeV1Beta1: true
+      createOperator: false
+    asserts:
+      - failedTemplate:
+          errorPattern: "crds.unsafeServeV1Beta1 was removed in 3.0"
+  - it: should set imagePullPolicy to Always
+    set:
+      image.pullPolicy: Always
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].imagePullPolicy
+          value: Always
+>>>>>>> 497208eec5abfc7daba2c9e40742d9d87bff3ef3
   - it: should imagePullPolicy to be default value IfNotPresent
     asserts:
       - equal:

@@ -386,9 +386,6 @@
                 },
                 "createSecretStore": {
                     "type": "boolean"
-                },
-                "unsafeServeV1Beta1": {
-                    "type": "boolean"
                 }
             }
         },
@@ -433,6 +430,20 @@
         },
         "fullnameOverride": {
             "type": "string"
+        },
+        "generatorStatePolicy": {
+            "type": "object",
+            "properties": {
+                "additionalUsernames": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "create": {
+                    "type": "boolean"
+                }
+            }
         },
         "genericTargets": {
             "type": "object",
@@ -1369,6 +1380,27 @@
                 "imagePullSecrets": {
                     "type": "array"
                 },
+                "lifecycle": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "properties": {
+                        "preStop": {
+                            "type": "object",
+                            "properties": {
+                                "sleep": {
+                                    "type": "object",
+                                    "properties": {
+                                        "seconds": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
                 "livenessProbe": {
                     "type": "object",
                     "properties": {
@@ -1649,6 +1681,12 @@
                 },
                 "strategy": {
                     "type": "object"
+                },
+                "terminationGracePeriodSeconds": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
                 },
                 "tls": {
                     "type": "object",

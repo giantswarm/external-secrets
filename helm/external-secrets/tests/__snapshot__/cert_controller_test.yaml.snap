@@ -7,9 +7,15 @@ should match snapshot of default values:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: external-secrets-cert-controller
+<<<<<<< HEAD
         app.kubernetes.io/version: v2.14.0
         helm.sh/chart: external-secrets-0.0.0
       name: external-secrets-cert-controller
+=======
+        app.kubernetes.io/version: v3.0.0
+        helm.sh/chart: external-secrets-3.0.0
+      name: RELEASE-NAME-external-secrets-cert-controller
+>>>>>>> 497208eec5abfc7daba2c9e40742d9d87bff3ef3
       namespace: NAMESPACE
     spec:
       replicas: 1
@@ -24,8 +30,13 @@ should match snapshot of default values:
             app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/managed-by: Helm
             app.kubernetes.io/name: external-secrets-cert-controller
+<<<<<<< HEAD
             app.kubernetes.io/version: v2.14.0
             helm.sh/chart: external-secrets-0.0.0
+=======
+            app.kubernetes.io/version: v3.0.0
+            helm.sh/chart: external-secrets-3.0.0
+>>>>>>> 497208eec5abfc7daba2c9e40742d9d87bff3ef3
         spec:
           automountServiceAccountToken: true
           containers:
@@ -41,7 +52,11 @@ should match snapshot of default values:
                 - --loglevel=info
                 - --zap-time-encoding=epoch
                 - --enable-partial-cache=true
+<<<<<<< HEAD
               image: gsoci.azurecr.io/giantswarm/external-secrets:v2.14.0
+=======
+              image: ghcr.io/external-secrets/external-secrets:v3.0.0
+>>>>>>> 497208eec5abfc7daba2c9e40742d9d87bff3ef3
               imagePullPolicy: IfNotPresent
               name: cert-controller
               ports:
